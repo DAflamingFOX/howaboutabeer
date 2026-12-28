@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f12">
+  <meta name="description" content="A quiet point-and-click pub in the void.">
+  <title>The Pub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23090f12'/%3E%3Cpath d='M7 2h2v3h2v2h2v3H3V7h2V5h2z' fill='%23556c59'/%3E%3Cpath d='M4 9h8v1H4z' fill='%23dbe4a8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./pub.css">
+  <script type="module" src="./scene.js?v=wide-bar"></script>
+  <script src="./room.js" defer></script>
+</head>
+<body>
+  <main id="room" class="room">
+    <h1 class="sr-only">The Pub</h1>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <template id="sprites">
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <g data-tile="bar 0 0 300 225">
+          <defs>
+            <pattern id="end-grain" width="13" height="7" patternUnits="userSpaceOnUse">
+              <path d="M1 1h3v1H1zm8 3h2v1H9zM5 6h1v1H5z" fill="#242a27" opacity=".47"/>
+            </pattern>
+            <path id="raft" d="M45 188h5v-4h7v-3h11v-4h19v-2h24v-2h79v2h26v3h18v4h9v4h8v4h5v7h-5v5h-10v4h-15v3h-24v2h-28v2h-43v-2h-30v-2H77v-3H63v-4H52v-4h-7z"/>
+            <clipPath id="floor"><use href="#raft"/></clipPath>
+            <path id="countertop" d="M64 115h174v3h3v7h2v7h3v7h2v7h3v7h3v6H46v-6h3v-7h3v-7h2v-7h3v-7h3v-7h4z"/>
+            <clipPath id="counter-surface"><use href="#countertop"/></clipPath>
+          </defs>
+
+          <!-- Broken underside and the boards on the wider stone raft. -->
+          <use href="#raft" fill="#131d20" transform="translate(0 3)"/>
+          <g clip-path="url(#floor)">
+            <path d="M44 173h214v42H44z" fill="#3c4c45"/>
+            <path d="M44 183h214v3H44zm0 8h214v2H44zm0 10h214v2H44zm0 8h214v2H44z" fill="#263631"/>
+            <path d="M54 187h25v1H54zm34 0h16v1H88zm83 0h20v1h-20zm39 0h26v1h-26zM52 194h17v1H52zm31 0h18v1H83zm34 0h22v1h-22zm46 0h24v1h-24zm54 0h33v1h-33zM71 204h36v1H71zm71 0h43v1h-43zm64 0h28v1h-28z" fill="#647056"/>
+            <path d="M71 182h1v9h-1zm29 0h1v9h-1zm-34 11h2v8h-2zm23 0h2v8h-2zm27 10h2v9h-2zm22-19h1v7h-1zm13 9h2v8h-2zm21 10h2v10h-2zm17-19h1v7h-1zm17 9h2v8h-2zm28-9h2v7h-2zm-42 19h2v9h-2z" fill="#222f2c"/>
+            <path d="M44 172h214v44H44z" fill="url(#end-grain)"/>
+            <path d="M45 200h7v3h11v4h14v3h24v2h30v2h43v-2h28v-2h24v-3h15v-4h10v-5h7v19H45z" fill="#283733"/>
+          </g>
+          <path d="M41 198h2v1h-2zm18 9h3v1h-3zm11 3h2v2h-2zm49 5h3v1h-3zm66-1h2v1h-2zm49-5h2v1h-2zm16-4h3v1h-3zm8-5h3v1h-3z" fill="#2e423b"/>
+
+          <!-- Three elm panels and the scuffed foot rail. -->
+          <path d="M62 151h178v30h-4v5h-20v-1h-64v1H67v-4h-5z" fill="#172623"/>
+          <path d="M66 154h170v28H66z" fill="#3f5147"/>
+          <path d="M69 163h52v14H69zm56 0h55v14h-55zm59 0h49v14h-49z" fill="#293934"/>
+          <path d="M73 165h44v9H73zm56 0h47v10h-47zm59 0h41v9h-41z" fill="#59654f"/>
+          <path d="M75 167h40v5H75zm56 0h43v6h-43zm59 0h37v5h-37z" fill="#344741"/>
+          <path d="M75 172h7v1h-7zm30-3h6v1h-6zm37-1h9v1h-9zm53 2h4v1h-4zm19 0h5v1h-5z" fill="#75846a"/>
+          <path d="M66 177h170v4H66z" fill="#25342c"/>
+          <path d="M71 178h3v5h-3zm36 0h3v5h-3zm42 0h3v5h-3zm38 0h3v5h-3zm40 0h4v5h-4z" fill="#616b55"/>
+          <path d="M68 181h166v2H68z" fill="#84876a"/>
+          <path d="M68 181h20v1H68zm38 0h24v1h-24zm35 0h26v1h-26zm44 0h27v1h-27z" fill="#b1a981"/>
+          <path d="M220 178h12v4h-2v-2h-7v1h-3z" fill="#718167"/>
+
+          <!-- A full-width slab, with open space between each set of props. -->
+          <path d="M45 157h210v5h-4v3H50v-2h-5z" fill="#202b25"/>
+          <path d="M48 158h205v4H48z" fill="#656d56"/>
+          <path d="M51 161h37v1H51zm53 0h31v1h-31zm46 0h47v1h-47zm66 0h33v1h-33z" fill="#aaa982"/>
+          <path d="M65 163h9v1h-9zm42 0h7v1h-7zm59 0h6v1h-6zm61 0h11v1h-11z" fill="#080f12"/>
+          <use href="#countertop" fill="#818263" stroke="#202b25" stroke-width="2"/>
+          <g clip-path="url(#counter-surface)">
+            <path d="M61 115h181v3H61zm-9 15h198v2H52zm-3 13h204v2H49zm-4 12h210v2H45z" fill="#52604a"/>
+            <path d="M62 118h179v1H62zm-8 14h193v1H54zm-4 13h201v1H50zm-4 12h208v1H46z" fill="#a2a079"/>
+            <path d="M68 126h27v1H68zm44 0h35v1h-35zm57-5h30v1h-30zm-98 16h32v1H71zm61-1h32v1h-32zm50-1h19v1h-19zM62 147h28v1H62zm92 5h26v1h-26zm59-3h33v1h-33z" fill="#a3a37c"/>
+            <path d="M82 123h24v1H82zm32 14h13v1h-13zm41 10h14v1h-14zm75 4h5v1h-5z" fill="#626a51"/>
+            <path d="M61 120h172v10h-36v13h-49v11H53v-14h8z" fill="url(#end-grain)"/>
+          </g>
+
+          <g transform="translate(13 0)">
+            <path d="M190 118h24v1h-2v1h-22z" fill="#414c3e"/>
+            <path d="M195 107h3v5h2v6h-7v-6h2z" fill="#455d49"/>
+            <path d="M195 107h3v1h-3zm-1 7h4v2h-4z" fill="#8c9771"/>
+            <path d="M201 102h3v6h2v2h1v8h-9v-8h1v-2h2z" fill="#526959"/>
+            <path d="M201 102h3v1h-3zm-1 9h5v4h-5z" fill="#a1a67c"/>
+            <path d="M208 111h4v6h-1v1h-2v-1h-1z" fill="#65776b"/>
+            <path d="M208 111h4v1h-4zm1 3h1v3h-1z" fill="#a2ab89"/>
+          </g>
+
+          <!-- Stool with one shorter rear leg and a scuffed footrest. -->
+          <path d="M126 204h36v2h-36z" fill="#263631"/>
+          <path d="M133 186h5v8h-3v8h-2v3h-3v-6h1v-8h2zm9-1h3v15h-2v-10h-1zm8 1h4v5h2v7h2v7h-3v-3h-2v-7h-2v-4h-1z" fill="#1a2825"/>
+          <path d="M133 192h1v7h-1zm19 0h1v5h-1zm2 5h1v6h-1zM134 196h19v2h-19z" fill="#687257"/>
+          <path d="M132 182h4v-2h14v1h6v2h3v4h-3v2h-21v-1h-5v-4h2z" fill="#222e29"/>
+          <path d="M132 182h4v-2h14v1h6v2h2v3h-26z" fill="#9da07a"/>
+          <path d="M132 186h24v2h-21v-1h-3z" fill="#636d52"/>
+          <path d="M137 182h9v1h-9zm12 1h5v1h-5zm-13 2h16v1h-16z" fill="#727e60"/>
+        </g>
+
+        <g data-tile="lamp 134 29 33 53">
+          <path d="M149 29h1v14h-1z" fill="#233932"/>
+          <path d="M149 42h1v10h-1z" fill="#3e5647"/>
+          <path d="M149 51h1v4h-1z" fill="#718469"/>
+          <path d="M147 53h6v3h4v2h3v3h3v3h3v4h-3v2h-25v-2h-4v-4h3v-3h3v-3h3v-2h4z" fill="#182722"/>
+          <path d="M147 55h6v2h4v2h3v3h3v3h2v2h-30v-2h3v-3h3v-3h3v-2h3z" fill="#51654f"/>
+          <path d="M147 55h6v1h-6zm-4 4h9v1h-9zm-7 6h20v1h-20z" fill="#8e9d75"/>
+          <path d="M158 60h2v2h-2zm-13 1h1v1h-1zm10 3h1v1h-1zm5 1h2v1h-2z" fill="#354b3c"/>
+          <path d="M136 67h28v2h-5v1h-17v-1h-6z" fill="#9eac78"/>
+          <path d="M140 67h20v2h-20z" fill="#e9edb1"/>
+          <path d="M161 70h1v2h-1zm0 3h1v2h-1zm0 3h1v2h-1zm0 3h1v1h-1z" fill="#a6b08b"/>
+          <path d="M160 79h3v3h-3z" fill="#6c7c59"/>
+          <path d="M161 79h1v2h-1z" fill="#c1c895"/>
+        </g>
+
+        <g data-tile="radio 84 104 21 20" transform="translate(-15 0)">
+          <path d="M101 113h16v1h3v8h-2v2h-17v-1h-2v-8h2z" fill="#242e29"/>
+          <path d="M102 112h16v2h2v7h-2v1h-17v-1h-1v-7h2z" fill="#657565"/>
+          <path d="M102 112h14v1h-14zm-1 2h16v1h-16z" fill="#9aa384"/>
+          <path d="M102 115h8v6h-8zm10 0h6v2h-6z" fill="#273832"/>
+          <path d="M103 116h6v1h-6zm0 2h6v1h-6z" fill="#859271"/>
+          <path d="M113 118h2v2h-2z" fill="#a4a27b"/>
+          <path d="M117 119h1v1h-1z" fill="#46483a"/>
+          <path d="M104 110h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2z" fill="#8b9c80"/>
+          <path d="M110 104h2v1h-2z" fill="#aabe91"/>
+        </g>
+
+        <path data-tile="sign-frame 207 123 19 12" transform="translate(12 0)" d="M198 123h15v2h1v8h-2v2h-15v-1h-2v-8h2v-2h1z" fill="#384137"/>
+        <g data-tile="sign-open 208 123 17 9" transform="translate(12 0)">
+          <path d="M197 123h15v2h1v7h-17v-7h1z" fill="#4e644d"/>
+          <path d="M197 126h3v5h-3zm1 1h1v3h-1zm3-1h3v3h-2v2h-1zm1 1h1v1h-1zm3-1h3v1h-2v1h2v1h-2v1h2v1h-3zm4 0h1v1h1v1h1v-2h1v5h-1v-1h-1v-1h-1v2h-1z" fill="#d9dfaa" fill-rule="evenodd"/>
+        </g>
+        <g data-tile="sign-shut 208 123 17 9" transform="translate(12 0)">
+          <path d="M197 123h15v2h1v7h-17v-7h1z" fill="#735f4e"/>
+          <path d="M197 126h3v1h-2v1h2v3h-3v-1h2v-1h-2zm4 0h1v2h1v-2h1v5h-1v-2h-1v2h-1zm4 0h1v4h1v-4h1v5h-3zm4 0h3v1h-1v4h-1v-4h-1z" fill="#e0c59a"/>
+        </g>
+
+        <g data-tile="bell 107 133 19 13">
+          <path d="M109 143h15v1h2v2h-19v-2h2z" fill="#465043"/>
+          <path d="M107 142h19v2h-2v1h-15v-1h-2z" fill="#5f6049"/>
+          <path d="M108 141h2v-3h2v-2h3v-2h3v2h3v2h2v3h2v1h-17z" fill="#a79e6e"/>
+          <path d="M113 137h3v1h-2v1h-2v2h-2v-2h1v-1h2z" fill="#d1c58d"/>
+          <path d="M119 137h2v2h2v2h-4z" fill="#767452"/>
+          <path d="M115 133h3v1h-3z" fill="#d1c58d"/>
+          <path d="M109 142h14v1h-14z" fill="#c0b580"/>
+        </g>
+        <path data-tile="ripple 104 134 25 4" d="M104 137h3v1h-3zm2-3h1v2h-1zm20 3h3v1h-3zm0-3h1v2h-1z" fill="#d3d6a1"/>
+
+        <g data-tile="tray 155 153 26 3">
+          <path d="M156 153h23v1h2v2h-26v-2h1z" fill="#414c3e"/>
+          <path d="M158 153h4v1h-4zm14 0h5v1h-5z" fill="#788364"/>
+        </g>
+        <path data-tile="spill 155 152 25 3" d="M157 153h6v-1h10v1h5v1h2v1h-25v-1h2z" fill="#af8850"/>
+        <g data-tile="tap 145 116 26 25">
+          <path d="M146 137h11v1h1v2h-2v1h-9v-1h-2v-2h1z" fill="#435446"/>
+          <path d="M148 136h8v3h-8z" fill="#7f8968"/>
+          <path d="M149 121h1v-3h3v-2h12v2h3v2h2v6h-5v-6h-2v-1h-9v3h-1v14h-4z" fill="#5f7060"/>
+          <path d="M150 121h1v-3h3v-1h11v1h-11v1h-2v2h-1v15h-1zm16-2h1v2h1v4h-1v-4h-1z" fill="#b5bf97"/>
+          <path d="M164 125h7v1h-1v1h-5v-1h-1z" fill="#889473"/>
+        </g>
+        <g data-tile="handle 149 105 6 12">
+          <path d="M151 117v-4h-2v-6h1v-2h4v2h1v6h-2v4z" fill="#647454"/>
+          <path d="M150 107h4v4h-1v1h-2v-1h-1zm1 6h1v4h-1z" fill="#9da984"/>
+          <path d="M151 108h2v2h-2z" fill="#cbd3a2"/>
+        </g>
+        <path data-tile="glass 160 129 15 22" d="M160 129h15v8h-1v10h-1v4h-10v-3h-1v-9h-1v-8h-1z" fill="#506559" fill-opacity=".62"/>
+        <g data-tile="glints 161 129 13 23">
+          <path d="M161 130h1v7h1v10h1v2h8v1h-9v-3h-1v-8h-1zm12 2h1v5h-1v8h-1v-8h1z" fill="#bbca9d"/>
+          <path d="M161 129h13v1h-13z" fill="#e0deb1"/>
+          <path d="M164 151h9v1h-9z" fill="#bcc49a"/>
+        </g>
+
+        <g data-tile="coaster 189 144 19 8" transform="translate(10 0)">
+          <path d="M181 144h13v1h2v2h2v3h-2v2h-13v-1h-3v-2h-1v-3h2z" fill="#485541"/>
+          <path d="M182 144h12v1h2v2h1v2h-1v2h-13v-1h-3v-4h2z" fill="#b3bc91"/>
+        </g>
+        <path data-tile="coaster-front 192 146 13 4" transform="translate(10 0)" d="M183 146h10v1h2v2h-2v1h-9v-1h-2v-2h1zm2 1h7v2h-7z" fill="#687953" fill-rule="evenodd"/>
+        <path data-tile="coaster-back 195 147 7 3" transform="translate(10 0)" d="M185 147h1v1h-1zm6 0h1v1h-1zm-5 2h5v1h-5z" fill="#465644"/>
+
+        <path data-tile="tail 193 176 5 6" d="M193 181h2v-2h2v-3h1v4h-2v2h-3z" fill="#263430"/>
+        <g data-tile="cat 182 170 13 12">
+          <path d="M182 178h1v-8h2v2h2v1h3v-1h2v-2h2v8h1v4h-13z" fill="#192927"/>
+          <path d="M183 170h2v3h-1v-2h-1zm9 0h2v1h-1v2h-1zm-7 9h7v1h-7z" fill="#4f6151"/>
+          <path d="M188 177h1v1h-1z" fill="#8eab86"/>
+        </g>
+        <path data-tile="eyes 184 175 9 1" d="M184 175h3v1h-3zm6 0h3v1h-3z" fill="#d3dc9d"/>
+      </svg>
+    </template>
+    <div class="stage">
+      <button type="button" class="hotspot" id="lamp-toggle" style="--x:162;--y:80" aria-label="Lamp: pull the chain" aria-pressed="true" hidden><span>Lamp</span></button>
+      <button type="button" class="hotspot" id="radio" style="--x:94;--y:117" aria-label="Radio: tune to the next station" hidden><span>Radio</span></button>
+      <button type="button" class="hotspot" id="beer-tap" style="--x:152;--y:111" aria-label="Tap: start pouring" hidden><span>Tap</span></button>
+      <button type="button" class="hotspot" id="pub-sign" style="--x:217;--y:127" aria-label="Sign: flip to closed" hidden><span>Sign</span></button>
+      <button type="button" class="hotspot" id="service-bell" style="--x:116;--y:138" aria-label="Bell: ring for service" hidden><span>Bell</span></button>
+      <button type="button" class="hotspot" id="coaster" style="--x:198;--y:148" aria-label="Coaster: flip it over" hidden><span>Coaster</span></button>
+      <button type="button" class="hotspot" id="pub-cat" style="--x:188;--y:176" aria-label="Cat: pet the regular" hidden><span>Cat</span></button>
+    </div>
+
+    <div class="room-tools" role="group" aria-label="Room settings">
+      <button type="button" id="toggle-ambience" aria-label="Ambient sound" aria-pressed="false" hidden>Ambience <span>off</span></button>
+      <button type="button" id="toggle-labels" aria-label="Show object clues" aria-pressed="false" hidden>Clues <span>off</span></button>
+      <button type="button" id="toggle-fullscreen" aria-label="Enter full screen" title="Enter full screen" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+    <div class="room-talk"><span aria-hidden="true">▪</span><p id="room-message" role="status">Take a seat.</p></div>
+    <noscript><div class="no-script">The pub is open. Enable JavaScript to touch anything.</div></noscript>
+  </main>
+</body>
+</html>
