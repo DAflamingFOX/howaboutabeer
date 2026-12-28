@@ -1,6 +1,6 @@
 # The Pub
 
-> ![NOTICE]
+> [!WARNING]
 > This is complete slop, just a little placeholder site for [howabouta.beer](https://howabouta.beer)!
 
 A tiny point-and-click pub floating in a dithered void. Pull the lamp chain, tune the radio, pour a pint, or try the service bell. Clues and ambient sound are off by default. The scene respects your reduced-motion setting.
